@@ -1,0 +1,27 @@
+﻿@page "/customers/{CustomerId:int}"
+@using BlazorNavigationManagerNotFound.Services
+@inject ICustomerService CustomerService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Customers - {@CustomerItem?.Name}</PageTitle>
+
+<h1>Customer</h1>
+<h2>Name: @CustomerItem?.Name</h2>
+
+
+@code {
+    [Parameter]
+    public required int CustomerId { get; set; }
+
+    public CustomerItem? CustomerItem { get; set; }
+
+    protected override void OnInitialized()
+    {
+        CustomerItem = CustomerService.GetCustomer(CustomerId);
+
+        if (CustomerItem == null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+}
